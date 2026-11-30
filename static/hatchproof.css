@@ -90,3 +90,34 @@ dialog .top-actions { justify-content: end; }
 .primary:hover { color: #fff7fa; }
 
 .settings select { width: 100%; padding:5px 4px; font-size:12px; min-height:33px; }
+
+.plate { margin-top: 17px; }
+.plate .panel-head { border-bottom: 1px solid var(--line); }
+#plate-state { color: var(--accent); font-size: 12px; }
+.plate-body { padding: 13px 15px 16px; display: grid; gap: 12px; }
+.plates { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 10px; }
+.plate-card { border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; background: #faf3f6; }
+.plate-card[data-selected="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.plate-card h3 { margin: 0 0 6px; font-size: 14px; }
+.plate-card p { color: var(--muted); font-size: 12px; line-height: 1.65; }
+.plate-card .verdict { font-weight: 700; color: var(--accent); }
+.plate-card .over { color: #9c4557; }
+.plate-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+.plate-actions a { color: var(--accent); }
+.plate-actions button { width: auto; }
+#plate-note { margin: 0; }
+.order { display: grid; gap: 11px; border-top: 1px solid var(--line); padding-top: 12px; }
+.order-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); gap: 9px; margin: 0; }
+.order-grid dt { color: var(--muted); font-size: 11px; }
+.order-grid dd { margin: 2px 0 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.verification { border-left: 3px solid #a5719c; padding-left: 9px; color: var(--muted); font-size: 12px; }
+.first-article { border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; display: grid; gap: 9px; }
+.first-article legend { padding: 0 5px; font-size: 12px; color: var(--muted); }
+.first-article label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); max-width: 360px; }
+.first-article select { padding: 5px 7px; min-height: 33px; }
+.first-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.first-result { font-size: 13px; color: var(--accent); min-height: 18px; }
+.first-result[data-status="passed"] { color: #3f7048; }
+.first-result[data-status="returned"] { color: #9c4557; }
+.first-result[data-status="pending"] { color: #8a6a2f; }
+.attempts { font-size: 11px; color: var(--muted); line-height: 1.6; }

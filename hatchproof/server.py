@@ -1,4 +1,4 @@
-"""Serve stroke direction evidence and photographic preparation."""
+"""Serve stroke direction evidence, plate orders and photographic preparation."""
 
 from io import BytesIO
 import os
@@ -9,7 +9,7 @@ from flask import Blueprint, jsonify, render_template, request, send_file, url_f
 from image_lab import create_app as preparation_app
 from image_lab.validation import Invalid, integer, object_value
 
-from . import exports, hatch
+from . import exports, hatch, plates
 from .store import Cards
 
 
@@ -75,6 +75,32 @@ def create_app(directory=None):
         y = integer(request.args.get("y"), "Y", 0, card["height"] - 1)
         return jsonify(hatch.point(hatch.pixels(cards.photo(key)), x, y, card["settings"]))
 
+    @api.get("/cards/<key>/plate")
+    def plate(key):
+        card, evaluation, first_article = cards.plate_state(key, request.args.get("revision"))
+        return jsonify(card=card, evaluation=evaluation, first_article=first_article,
+                       plates=plates.PLATES, label=plates.label(evaluation))
+
+    @api.post("/cards/<key>/plate")
+    def sign_plate(key):
+        return jsonify(cards.open_plate(key, object_value(request.get_json(silent=True), "压版单"))), 201
+
+    @api.post("/cards/<key>/plate/first-article")
+    def first_article(key):
+        return jsonify(cards.confirm_first_article(
+            key, object_value(request.get_json(silent=True), "首件确认"))), 201
+
+    @api.post("/cards/<key>/plate/strip")
+    def strip(key):
+        return jsonify(cards.strip_changed(key, object_value(request.get_json(silent=True), "换边条"))), 201
+
+    @api.get("/cards/<key>/export/plate.png")
+    def plate_sheet(key):
+        card, image, result = measurement(key)
+        evaluation = (card["plate"]["evaluation"] if card.get("plate")
+                      else plates.evaluate(result))
+        return download(exports.plate_sheet(card, image, result, evaluation), "image/png", "plate-order.png")
+
     @api.get("/cards/<key>/export/profile.csv")
     def profile(key):
         _, _, result = measurement(key)
@@ -88,7 +114,11 @@ def create_app(directory=None):
     @api.get("/cards/<key>/export/observation.zip")
     def bundle(key):
         card, image, result = measurement(key)
-        package = exports.package(card, cards.photo(key).read_bytes(), image, result)
+        extra = None
+        if card.get("plate"):
+            extra = {"plate": exports.plate_sheet(card, image, result, card["plate"]["evaluation"]),
+                     "first_article": cards.first_article_state(card)}
+        package = exports.package(card, cards.photo(key).read_bytes(), image, result, extra)
         return download(package, "application/zip", f"hatchproof-r{card['revision']}.zip")
 
     @api.post("/cards/<key>/prepare")

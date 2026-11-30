@@ -90,6 +90,41 @@
       </section>
     </aside>
   </section>
+  <section id="plate" class="panel plate" hidden>
+    <div class="panel-head">
+      <div><h2>压版单</h2><span>全框方向 · 同轴5°箱 · 箱中心距任一版纹轴向 ≤10° 计重纹</span></div>
+      <span id="plate-state"></span>
+    </div>
+    <div class="plate-body">
+      <div id="plate-candidates" class="plates" aria-live="polite"></div>
+      <div class="plate-actions">
+        <button id="sign-plate" class="primary" type="button">开压版单</button>
+        <a id="plate-proof" download>压版校样 ↓</a>
+      </div>
+      <p id="plate-note" class="notice" role="status" hidden></p>
+      <section id="plate-order" class="order" hidden>
+        <dl class="order-grid">
+          <div><dt>所选版</dt><dd id="order-plate"></dd></div>
+          <div><dt>主纹轴向</dt><dd id="order-main"></dd></div>
+          <div><dt>辅纹轴向</dt><dd id="order-auxiliary"></dd></div>
+          <div><dt>交角</dt><dd id="order-angle"></dd></div>
+          <div><dt>重纹点数</dt><dd id="order-double"></dd></div>
+          <div><dt>全框有证点</dt><dd id="order-qualified"></dd></div>
+        </dl>
+        <p id="verification" class="verification"></p>
+        <fieldset class="first-article">
+          <legend>首件确认 · 回卡当前截线须穿过验条</legend>
+          <label>回卡<select id="return-card"></select></label>
+          <div class="first-actions">
+            <button id="confirm-first" class="primary" type="button">确认首件</button>
+            <button id="change-strip" type="button">换边条</button>
+          </div>
+          <p id="first-article-result" class="first-result" role="status"></p>
+          <p id="attempt-history" class="attempts"></p>
+        </fieldset>
+      </section>
+    </div>
+  </section>
 </main>
 <dialog id="import">
   <form id="upload">
